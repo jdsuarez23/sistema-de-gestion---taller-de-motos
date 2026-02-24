@@ -28,14 +28,6 @@ const Navbar = () => {
           </li>
           <li>
             <NavLink 
-              to="/work-orders/new" 
-              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-            >
-              Nueva Orden
-            </NavLink>
-          </li>
-          <li>
-            <NavLink 
               to="/clients" 
               className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
             >

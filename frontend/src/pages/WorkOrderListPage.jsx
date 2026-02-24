@@ -26,12 +26,22 @@ const WorkOrderListPage = () => {
 
   const loadOrders = async () => {
     try {
+      // Construir parámetros solo con valores no vacíos
+      const params = {
+        page: pagination.page,
+        pageSize: pagination.pageSize
+      };
+      
+      // Solo agregar filtros si tienen valor
+      if (filters.status && filters.status.trim() !== '') {
+        params.status = filters.status;
+      }
+      if (filters.plate && filters.plate.trim() !== '') {
+        params.plate = filters.plate;
+      }
+
       const response = await execute(() => 
-        workOrderService.getAll({
-          ...filters,
-          page: pagination.page,
-          pageSize: pagination.pageSize
-        })
+        workOrderService.getAll(params)
       );
       
       setOrders(response.data || []);

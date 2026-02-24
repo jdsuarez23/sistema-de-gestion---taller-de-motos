@@ -100,17 +100,17 @@ export const updateStatusValidation = [
 
 export const workOrderQueryValidation = [
   query('status')
-    .optional()
+    .optional({ checkFalsy: true })
     .isIn(Object.values(WORK_ORDER_STATUS))
     .withMessage(`Estado inválido. Estados válidos: ${Object.values(WORK_ORDER_STATUS).join(', ')}`),
   query('plate')
-    .optional()
+    .optional({ checkFalsy: true })
     .trim(),
   query('page')
-    .optional()
+    .optional({ checkFalsy: true })
     .isInt({ min: 1 }).withMessage('La página debe ser un número mayor a 0'),
   query('pageSize')
-    .optional()
+    .optional({ checkFalsy: true })
     .isInt({ min: 1, max: 100 }).withMessage('El tamaño de página debe estar entre 1 y 100'),
   validate
 ];
