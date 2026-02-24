@@ -15,3 +15,6 @@ export default {
     origin: process.env.CORS_ORIGIN || 'http://localhost:3000'
   }
 };
+
+
+//este index.js sirve para centralizar la configuración de la aplicación, como las variables de entorno, la configuración de la base de datos, y otros parámetros globales. Esto facilita el mantenimiento y la gestión de la configuración en un solo lugar.
